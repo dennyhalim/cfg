@@ -1,7 +1,27 @@
+Use at your own risk - review before running, you are responsible for your system.
+
 ## windows registries & policies
 ```
 curl.exe -O "https://dennyhalim.github.io/cfg/windows/unattended.win10/Setup/Scripts/setupwin11.cmd" 
 .\setupwin11.cmd
+```
+
+## pstools
+Start Command Prompt - Run as administrator
+
+```
+#reset windows update, locked to preset version
+powershell.exe -ep bypass pstools.ps1 reset-wup
+#schedule task for windows updater
+powershell.exe -ep bypass pstools.ps1 set-updater
+#windows registries & policies
+powershell.exe -ep bypass pstools.ps1 set-pol
+#lockdown chrome
+powershell.exe -ep bypass pstools.ps1 set-chrome
+#disable oem firewall presets
+powershell.exe -ep bypass pstools.ps1 dis-fwpreset
+#disable services for security, privacy and performance
+powershell.exe -ep bypass pstools.ps1 dis-services
 ```
 
 ## windows auto updater task scheduler
