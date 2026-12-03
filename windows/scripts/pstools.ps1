@@ -43,8 +43,9 @@ function gpo-reset {
 	if (-not $isAdmin) {Write-Host "Must Run as Administrator" ; exit}
 	if(!(Test-ComputerSecureChannel)) {Test-ComputerSecureChannel -Repair}
 	if(!(Test-ComputerSecureChannel)) {Reset-ComputerMachinePassword}
-	nltest.exe /sc_reset:%USERDNSDOMAIN% ||  nltest /sc_change_pwd:%USERDNSDOMAIN%
-	nltest.exe /sc_verify:%USERDNSDOMAIN%
+	nltest.exe /sc_reset:$env:USERDNSDOMAIN
+	if ($LASTEXITCODE) {nltest /sc_change_pwd:$env:USERDNSDOMAIN}
+	nltest.exe /sc_verify:$env:USERDNSDOMAIN
 }
 
 function gpo-backup {
