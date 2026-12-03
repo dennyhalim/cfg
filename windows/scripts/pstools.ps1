@@ -132,6 +132,32 @@ function update {
     }
 }
 
+function set-chrome {
+curl.exe -O  "https://dennyhalim.github.io/cfg/windows/unattended.win10/Setup/Scripts/chrome-policies.reg"
+reg.exe import chrome-policies.reg
+}
+
+function set-pol {
+curl.exe -O  "https://dennyhalim.github.io/cfg/windows/unattended.win10/Setup/Scripts/setupwin11.cmd"
+reg.exe import setupwin11.cmd
+}
+
+function reset-wup {
+	Remove-Item -Path HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate -Recurse -Force
+	New-Item -Force  -Path HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
+	New-ItemProperty -Path HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU -Force -Name ScheduledInstallDay  -PropertyType DWord -Value 2
+#	New-ItemProperty -Path HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU -Force -Name ScheduledInstallTime  -PropertyType DWord -Value 11
+	New-ItemProperty -Path HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate -Force -Name TargetReleaseVersion -PropertyType DWord -Value 1
+	New-ItemProperty -Path HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate -Force -Name TargetReleaseVersionInfo -PropertyType String -Value 23H2
+}
+
+function set-updater {
+	iwr "https://dennyhalim.github.io/cfg/windows/unattended.win10/Setup/Scripts/userupdatertask.xml"  -OutFile userupdatertask.xml
+	iwr "https://dennyhalim.github.io/cfg/windows/unattended.win10/Setup/Scripts/winupdatertask.xml"  -OutFile winupdatertask.xml
+	Register-ScheduledTask -TaskName "updater-user" -Xml (Get-Content ".\userupdatertask.xml" -Raw) -Force
+	Register-ScheduledTask -TaskName "updater-system" -Xml (Get-Content ".\winupdatertask.xml" -Raw) -Force
+}
+
 function help {
     Write-Host "Usage: .\app.ps1 one | two | denny | halim"
 }
