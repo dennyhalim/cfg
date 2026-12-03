@@ -1,6 +1,6 @@
 Windows Registry Editor Version 5.00
 ;echo press Ctrl+C to cancel
-;pause
+;timeout /t 7
 ;REG.EXE import "%~f0"
 ;exit
 ;
