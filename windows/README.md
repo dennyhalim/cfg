@@ -7,8 +7,12 @@ curl.exe -O "https://dennyhalim.github.io/cfg/windows/unattended.win10/Setup/Scr
 ```
 
 ## pstools
- Start Command Prompt - Run as administrator
+### Start Command Prompt - Run as administrator
 
+download
+```
+curl.exe -O "https://dennyhalim.github.io/cfg/windows/scripts/pstools.ps1"
+```
 
 reset windows update, locked to preset version
 ```
