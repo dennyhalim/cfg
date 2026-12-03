@@ -120,6 +120,7 @@ Windows Registry Editor Version 5.00
 "DnsOverHttpsMode"="automatic"
 "DnsOverHttpsTemplates"="https://family.dns.mullvad.net/dns-query"
 "PasswordManagerEnabled"=dword:00000000
+"FavoritesBarEnabled"=dword:00000000
 "BackgroundModeEnabled"=dword:00000000
 "QuicAllowed"=dword:00000000
 "ClearCachedImagesAndFilesOnExit"=dword:00000001
