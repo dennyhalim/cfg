@@ -8,6 +8,15 @@ param(
 $PresetServices = @('tapisrv', 'winrm', 'bthserv', 'rpclocator', 'remoteaccess')
 $PresetServices += @('netbt', 'termservice', 'lanmanserver', 'dmwappushservice', 'diagtrack', 'ssdpsrv', 'upnphost', 'sharedaccess', 'icssvc', 'xboxgipsvc', 'xblgamesave', 'xboxnetapisvc', 'wsearch')
 
+$Packages = @(
+    "Microsoft.Bing*",
+    "Microsoft.Zune*",
+    "*Onenote*",
+    "*Outlook*"
+)
+
+$apps = @("XPFFZHVGQWWLHB", "Microsoft.Outlook","Microsoft.OneDrive")
+
 $PresetGroups = @(
 #	"Acer Product Registration",
 #	"AcerSense",
@@ -34,10 +43,18 @@ function mulai {
 	Enable-ComputerRestore -Drive C:
 	Checkpoint-Computer -Description Polaris
 	Invoke-CimMethod -MethodName Create -ClassName Win32_ShadowCopy -Arguments @{ Volume= "C:\\" }
+	if (!(Get-Module -ListAvailable PSWindowsUpdate)) {Install-PackageProvider NuGet -Force;Install-Module PSWindowsUpdate -Force}
 }
 
 function coba {
 	Write-Host "coba berhasil"
+}
+
+function rm-winget {
+    foreach ($Id in $Apps) {
+        winget.exe uninstall --Id $Id --silent --accept-source-agreements --disable-interactivity
+        Write-Host "coba uninstall $Id"
+    }
 }
 
 function gpo-reset {
@@ -84,8 +101,16 @@ function en-fwpreset {
     }
 }
 
-function list-fwgroups {
+function ls-fwgroups {
     Get-NetFirewallRule | Group-Object Group | Sort-Object Name | Select-Object Count, Name
+}
+
+function rm-appx {
+	foreach ($Name in $Packages) {
+		if ($isAdmin) {Get-AppxPackage -Name $Name -AllUsers -ErrorAction SilentlyContinue | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue}
+		Get-AppxPackage -Name $Name -ErrorAction SilentlyContinue | Remove-AppxPackage -ErrorAction SilentlyContinue
+        Write-Host "coba uninstall $Name"
+	}
 }
 
 function one {
