@@ -1,4 +1,6 @@
 #dennyhalim.github.io
+#corporate internal use only
+#Use at your own risk - review before running, you are responsible for your system.
 param(
     [string]$Action = "help"
 )
@@ -132,6 +134,16 @@ function update {
     }
 }
 
+function up-scoop {
+scoop cleanup *
+scoop cache rm *
+scoop update *
+}
+
+function up-choco {
+choco.exe upgrade all -y
+}
+
 function set-chrome {
 curl.exe -O  "https://dennyhalim.github.io/cfg/windows/unattended.win10/Setup/Scripts/chrome-policies.reg"
 reg.exe import chrome-policies.reg
@@ -151,7 +163,8 @@ function reset-wup {
 	New-ItemProperty -Path HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate -Force -Name TargetReleaseVersionInfo -PropertyType String -Value 23H2
 }
 
-function set-updater {
+function task-updater {
+	if (!(Get-Module -ListAvailable PSWindowsUpdate)) {Install-PackageProvider NuGet -Force;Install-Module PSWindowsUpdate -Force}
 	iwr "https://dennyhalim.github.io/cfg/windows/unattended.win10/Setup/Scripts/userupdatertask.xml"  -OutFile userupdatertask.xml
 	iwr "https://dennyhalim.github.io/cfg/windows/unattended.win10/Setup/Scripts/winupdatertask.xml"  -OutFile winupdatertask.xml
 	Register-ScheduledTask -TaskName "updater-user" -Xml (Get-Content ".\userupdatertask.xml" -Raw) -Force
