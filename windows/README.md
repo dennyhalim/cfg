@@ -1,5 +1,7 @@
 ⚠️ Use at your own risk - review/edit before running, you are responsible for your system.
 
+all config are set one-way, non-reversible by script.
+
 
 ## pstools
 ### Start Command Prompt - Run as administrator
