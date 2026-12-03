@@ -38,6 +38,7 @@ $PresetGroups = @(
 )
 
 $gpobak = "\\backupserver\backuppath\gpo"
+$runner = "c:\ProgramData\POLARIS\runner.exe"
 
 # --- Functions dennyhalim.github.io ---
 function mulai {
@@ -144,6 +145,11 @@ function up-choco {
 choco.exe upgrade all -y
 }
 
+function up-winget {
+if ($isAdmin) {winget.exe upgrade --all --silent --disable-interactivity --accept-source-agreements --accept-package-agreements}
+else {winget.exe upgrade --all --scope user --silent --disable-interactivity --accept-source-agreements --accept-package-agreements}
+}
+
 function set-chrome {
 curl.exe -O  "https://dennyhalim.github.io/cfg/windows/unattended.win10/Setup/Scripts/chrome-policies.reg"
 reg.exe import chrome-policies.reg
@@ -152,6 +158,10 @@ reg.exe import chrome-policies.reg
 function set-pol {
 curl.exe -O  "https://dennyhalim.github.io/cfg/windows/unattended.win10/Setup/Scripts/setupwin11.cmd"
 reg.exe import setupwin11.cmd
+}
+
+function set-admin {
+$runner set-admin
 }
 
 function reset-wup {
