@@ -116,8 +116,16 @@ function rm-appx {
 	}
 }
 
-function one {
-    Write-Host "Running Function 1..."
+function satu {
+REAGENTC.EXE /enable
+sc.exe start fhsvc
+# fhmanagew.exe -target d:
+fhmanagew.exe -enable
+#wmic.exe /Namespace:\\root\default Path SystemRestore Call CreateRestorePoint "registries denny.wordpress.com", 100, 7   
+#wmic.exe shadowcopy call create Volume=C:\\
+vssadmin create shadow /for=C:
+fhmanagew.exe -backupnow -quiet
+bcdedit.exe /set {current} nx OptOut
 }
 
 function update {
