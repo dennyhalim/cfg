@@ -133,7 +133,7 @@ function update {
 }
 
 function help {
-    Write-Host "Usage: .\app.ps1 one | two | three"
+    Write-Host "Usage: .\app.ps1 one | two | denny | halim"
 }
 
 # --- Main / Direct Call ---
