@@ -171,6 +171,44 @@ function task-updater {
 	Register-ScheduledTask -TaskName "updater-system" -Xml (Get-Content ".\winupdatertask.xml" -Raw) -Force
 }
 
+function test-updater {
+		$sets = New-ScheduledTaskSettingsSet -RunOnlyIfNetworkAvailable -StartWhenAvailable -AllowStartIfOnBatteries -MultipleInstances IgnoreNew
+		$sets.ExecutionTimeLimit = 'PT9H'
+		$sets.AllowHardTerminate = $true
+		$sets.CimInstanceProperties.Item('MultipleInstances').Value = 3
+		$principal = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -LogonType ServiceAccount -RunLevel Highest
+		$triggerDaily = New-ScheduledTaskTrigger -Daily -At 11:00AM -RandomDelay '00:40'
+		$actions = @()
+		$actions += New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-Command ""Checkpoint-Computer -Description Update;if (!(Get-Module -ListAvailable PSWindowsUpdate)) {Install-PackageProvider NuGet -Force;Install-Module PSWindowsUpdate -Force}""" 
+		$actions += New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-Command ""ipmo PSWindowsUpdate; Install-WindowsUpdate -Title 'Servicing Stack' -AcceptAll -IgnoreReboot | Out-File `$Env:TEMP\PSWindowsUpdate.log""" 
+		$actions += New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-Command ""ipmo PSWindowsUpdate; Install-WindowsUpdate -Title 'Cumulative' -AcceptAll -IgnoreReboot | Out-File `$Env:TEMP\PSWindowsUpdate.log""" 
+		$actions += New-ScheduledTaskAction -Execute 'usoclient.exe' -Argument 'ScanInstallWait'
+		$actions += New-ScheduledTaskAction -WorkingDirectory 'C:\Program Files\Common Files\microsoft shared\ClickToRun' -Execute 'OfficeC2RClient.exe' -Argument '/update user displaylevel=false'
+		$actions += New-ScheduledTaskAction -Execute "winget.exe" -Argument "upgrade --all --silent --disable-interactivity --accept-source-agreements --accept-package-agreements"
+		$actions += New-ScheduledTaskAction -WorkingDirectory "$env:ChocolateyInstall" -Execute "choco.exe" -Argument "upgrade all -y"
+		Register-ScheduledTask -Force windows-updater -Settings $sets -Principal $principal -Trigger $triggerDaily -Action $actions -Description dennyhaim.com
+		Start-ScheduledTask -TaskName windows-updater
+#		schtasks.exe /run /tn windows-updater
+}
+
+function task-user {
+		$sets = New-ScheduledTaskSettingsSet -RunOnlyIfNetworkAvailable
+		$sets.ExecutionTimeLimit = 'PT3H'
+		$sets.AllowHardTerminate = $true
+		$sets.CimInstanceProperties.Item('MultipleInstances').Value = 3
+		$principal = New-ScheduledTaskPrincipal -GroupId 'Users'
+		$triggerDaily = New-ScheduledTaskTrigger -Daily -At 1:00AM -RandomDelay '00:50'
+		$triggerLogon = New-ScheduledTaskTrigger -AtLogOn -RandomDelay '00:20'
+		$rep = (New-ScheduledTaskTrigger -Once -At 10:00AM -RandomDelay '00:50' -RepetitionInterval (New-TimeSpan -Hours 6) -RepetitionDuration (New-TimeSpan -Days 1)).Repetition
+		$triggerDaily.Repetition = $rep
+		$triggers = @($triggerDaily, $triggerLogon)
+		$actions = @()
+		$actions += New-ScheduledTaskAction -Execute 'winget.exe' -Argument 'upgrade --all --scope user --silent --disable-interactivity --accept-source-agreements --accept-package-agreements'
+		$actions += New-ScheduledTaskAction -Execute "conhost.exe" -Argument "--headless powershell.exe -WindowStyle Hidden -Command ""scoop cleanup * ; scoop rm * ; scoop update * | Out-File `$Env:TEMP\scoopUpdate.log""" 
+		Register-ScheduledTask -Force user-updater -Settings $sets -Principal $principal -Trigger $triggers -Action $actions
+		Start-ScheduledTask -TaskName user-updater
+}
+
 function help {
     Write-Host "Usage: .\app.ps1 one | two | denny | halim"
 }
