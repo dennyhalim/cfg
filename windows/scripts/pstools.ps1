@@ -40,6 +40,7 @@ function coba {
 
 function gpo-reset {
 	#dennyhalim.com #repairing domain trust relationship problem
+	if (-not $isAdmin) {Write-Host "Must Run as Administrator" ; exit}
 	if(!(Test-ComputerSecureChannel)) {Test-ComputerSecureChannel -Repair}
 	if(!(Test-ComputerSecureChannel)) {Reset-ComputerMachinePassword}
 	nltest.exe /sc_reset:%USERDNSDOMAIN% ||  nltest /sc_change_pwd:%USERDNSDOMAIN%
@@ -47,11 +48,12 @@ function gpo-reset {
 }
 
 function gpo-backup {
-Import-Module grouppolicy 
-$date = get-date -format M.d.yyyy 
-New-Item -Path \\backupserver\gpo\$date -ItemType directory 
-date >>  \\backupserver\gpo\$date.log
-Backup-Gpo -All -Path \\backupserver\gpo\$date >> \\backupserver\gpo\$date.log
+	if (-not $isAdmin) {Write-Host "Must Run as Administrator" ; exit}
+	Import-Module grouppolicy 
+	$date = get-date -format M.d.yyyy 
+	New-Item -Path \\backupserver\gpo\$date -ItemType directory 
+	date >>  \\backupserver\gpo\$date.log
+	Backup-Gpo -All -Path \\backupserver\gpo\$date >> \\backupserver\gpo\$date.log
 }
 
 function dis-services {
