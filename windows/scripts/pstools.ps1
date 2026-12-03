@@ -26,6 +26,8 @@ $PresetGroups = @(
     "Windows Feature Experience Pack"
 )
 
+$gpobak = "\\backupserver\backuppath\gpo"
+
 # --- Functions dennyhalim.github.io ---
 function mulai {
 	reagentc.exe /enable
@@ -52,9 +54,9 @@ function gpo-backup {
 	if (-not $isAdmin) {Write-Host "Must Run as Administrator" ; exit}
 	Import-Module grouppolicy 
 	$date = get-date -format M.d.yyyy 
-	New-Item -Path \\backupserver\gpo\$date -ItemType directory 
-	date >>  \\backupserver\gpo\$date.log
-	Backup-Gpo -All -Path \\backupserver\gpo\$date >> \\backupserver\gpo\$date.log
+	New-Item -Path $gpobak\$date -ItemType directory 
+	date >>  $gpobak\$date.log
+	Backup-Gpo -All -Path $gpobak\$date >> $gpobak\$date.log
 }
 
 function dis-services {
