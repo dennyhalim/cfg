@@ -1,4 +1,6 @@
 Windows Registry Editor Version 5.00
+;echo press Ctrl+C to cancel
+;pause
 ;REAGENTC.EXE /enable
 ;sc.exe start fhsvc
 ;rem fhmanagew.exe -target d:
