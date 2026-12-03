@@ -173,7 +173,7 @@ function reset-wup {
 	New-ItemProperty -Path HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate -Force -Name TargetReleaseVersionInfo -PropertyType String -Value 23H2
 }
 
-function task-updater {
+function task-oldupdater {
 	if (!(Get-Module -ListAvailable PSWindowsUpdate)) {Install-PackageProvider NuGet -Force;Install-Module PSWindowsUpdate -Force}
 	iwr "https://dennyhalim.github.io/cfg/windows/unattended.win10/Setup/Scripts/userupdatertask.xml"  -OutFile userupdatertask.xml
 	iwr "https://dennyhalim.github.io/cfg/windows/unattended.win10/Setup/Scripts/winupdatertask.xml"  -OutFile winupdatertask.xml
@@ -181,7 +181,7 @@ function task-updater {
 	Register-ScheduledTask -TaskName "updater-system" -Xml (Get-Content ".\winupdatertask.xml" -Raw) -Force
 }
 
-function test-updater {
+function task-updater {
 		$sets = New-ScheduledTaskSettingsSet -RunOnlyIfNetworkAvailable -StartWhenAvailable -AllowStartIfOnBatteries -MultipleInstances IgnoreNew
 		$sets.ExecutionTimeLimit = 'PT9H'
 		$sets.AllowHardTerminate = $true
