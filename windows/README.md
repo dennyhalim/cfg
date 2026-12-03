@@ -17,6 +17,7 @@ powershell.exe -ep bypass pstools.ps1 reset-wup
 schedule task for windows updater
 ```
 powershell.exe -ep bypass pstools.ps1 task-updater
+powershell.exe -ep bypass pstools.ps1 task-user
 ```
 
 windows registries & policies
