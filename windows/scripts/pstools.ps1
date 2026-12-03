@@ -52,6 +52,7 @@ function gpo-reset {
 
 function gpo-backup {
 	if (-not $isAdmin) {Write-Host "Must Run as Administrator" ; exit}
+	if (!(Get-Module -ListAvailable grouppolicy)) {install-module grouppolicy -force}
 	Import-Module grouppolicy 
 	$date = get-date -format M.d.yyyy 
 	New-Item -Path $gpobak\$date -ItemType directory 
