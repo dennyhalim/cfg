@@ -1,0 +1,118 @@
+#dennyhalim.github.io
+param(
+    [string]$Action = "help"
+)
+
+#preset vars
+#cis1
+$PresetServices = @('tapisrv', 'winrm', 'bthserv', 'rpclocator', 'remoteaccess')
+$PresetServices += @('netbt', 'termservice', 'lanmanserver', 'dmwappushservice', 'diagtrack', 'ssdpsrv', 'upnphost', 'sharedaccess', 'icssvc', 'xboxgipsvc', 'xblgamesave', 'xboxnetapisvc', 'wsearch')
+
+$PresetGroups = @(
+#	"Acer Product Registration",
+#	"AcerSense",
+#    "Delivery Optimization",
+#    "File and Printer Sharing (Restrictive) (LLMNR-UDP-In)",
+	"DiagTrack",
+	"Solitaire & Casual Games",
+	"Microsoft Solitaire Collection",
+	"Widgets Platform Runtime",
+    "File and Printer Sharing",
+    "Network Discovery",
+    "Remote Desktop",
+    "Remote Assistance",
+    "Dropbox promotion",
+    "Feedback Hub",
+    "Windows Feature Experience Pack"
+)
+
+# --- Functions dennyhalim.github.io ---
+function mulai {
+	reagentc.exe /enable
+	Enable-ComputerRestore -Drive C:
+	Checkpoint-Computer -Description Polaris
+	Invoke-CimMethod -MethodName Create -ClassName Win32_ShadowCopy -Arguments @{ Volume= "C:\\" }
+}
+
+function coba {
+	Write-Host "coba berhasil"
+}
+
+function gpo-reset {
+	#dennyhalim.com #repairing domain trust relationship problem
+	if(!(Test-ComputerSecureChannel)) {Test-ComputerSecureChannel -Repair}
+	if(!(Test-ComputerSecureChannel)) {Reset-ComputerMachinePassword}
+	nltest.exe /sc_reset:%USERDNSDOMAIN% ||  nltest /sc_change_pwd:%USERDNSDOMAIN%
+	nltest.exe /sc_verify:%USERDNSDOMAIN%
+}
+
+function gpo-backup {
+Import-Module grouppolicy 
+$date = get-date -format M.d.yyyy 
+New-Item -Path \\backupserver\gpo\$date -ItemType directory 
+date >>  \\backupserver\gpo\$date.log
+Backup-Gpo -All -Path \\backupserver\gpo\$date >> \\backupserver\gpo\$date.log
+}
+
+function dis-services {
+    foreach ($Name in $PresetServices) {
+        Set-Service -Name $Name -StartupType Disabled -ErrorAction SilentlyContinue
+        if ($?) { Write-Host "Disabled: $Name" } else { Write-Host "Failed: $Name" }
+        Stop-Service -Name $Name -Force -NoWait -ErrorAction SilentlyContinue
+#        sc.exe stop $Name
+#		if ($LASTEXITCODE) { Write-Host "Failed: $Name" } else { Write-Host "stopped: $Name" }
+    }
+}
+
+function dis-fwpreset {
+    foreach ($Group in $PresetGroups) {
+        Disable-NetFirewallRule -Group $Group -ErrorAction SilentlyContinue
+        if ($?) { Write-Host "Disabled: $Group" } else { Write-Host "Failed: $Group" }
+    }
+}
+
+function en-fwpreset {
+    foreach ($Group in $PresetGroups) {
+        Enable-NetFirewallRule -Group $Group -ErrorAction SilentlyContinue
+        if ($?) { Write-Host "Disabled: $Group" } else { Write-Host "Failed: $Group" }
+    }
+}
+
+function list-fwgroups {
+    Get-NetFirewallRule | Group-Object Group | Sort-Object Name | Select-Object Count, Name
+}
+
+function one {
+    Write-Host "Running Function 1..."
+}
+
+function update {
+    $Source = "\\SERVER\Share\App"
+    $Dest = $PSScriptRoot
+    $FileName = Split-Path $PSCommandPath -Leaf
+
+    Write-Host "Updating from $Source..."
+    robocopy $Source $Dest $FileName /R:2 /W:1 /NP
+
+    if ($env:APP_UPDATED -ne "1") {
+        $env:APP_UPDATED = "1"
+        & $PSCommandPath -Action $Action
+        exit
+    }
+}
+
+function help {
+    Write-Host "Usage: .\app.ps1 one | two | three"
+}
+
+# --- Main / Direct Call ---
+$isAdmin = ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if ($isAdmin) {mulai} else {Write-Host "Not Run as administrator"} 
+# Find the function, but ONLY if it's defined in THIS file
+$Func = Get-Command $Action -CommandType Function -ErrorAction SilentlyContinue
+
+if ($Func -and $Func.ScriptBlock.File -eq $PSCommandPath) {
+    & $Action
+} else {
+    help
+}
