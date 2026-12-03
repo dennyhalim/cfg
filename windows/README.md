@@ -1,10 +1,5 @@
 Use at your own risk - review before running, you are responsible for your system.
 
-## windows registries & policies
-```
-curl.exe -O "https://dennyhalim.github.io/cfg/windows/unattended.win10/Setup/Scripts/setupwin11.cmd" 
-.\setupwin11.cmd
-```
 
 ## pstools
 ### Start Command Prompt - Run as administrator
@@ -42,6 +37,15 @@ powershell.exe -ep bypass pstools.ps1 dis-fwpreset
 disable services for security, privacy and performance
 ```
 powershell.exe -ep bypass pstools.ps1 dis-services
+```
+
+
+## old stuffs below.
+
+## windows registries & policies
+```
+curl.exe -O "https://dennyhalim.github.io/cfg/windows/unattended.win10/Setup/Scripts/setupwin11.cmd" 
+.\setupwin11.cmd
 ```
 
 ## windows auto updater task scheduler
