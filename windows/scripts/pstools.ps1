@@ -38,7 +38,7 @@ $PresetGroups = @(
 )
 
 $gpobak = "\\backupserver\backuppath\gpo"
-$runner = "c:\ProgramData\POLARIS\runner.exe"
+#$runner = "c:\ProgramData\POLARIS\runner.exe"
 
 # --- Functions dennyhalim.github.io ---
 function mulai {
@@ -169,7 +169,8 @@ reg.exe import setupwin11.cmd
 }
 
 function set-admin {
-$runner set-admin
+echo setup admin user
+#$runner set-admin
 }
 
 function reset-wup {
