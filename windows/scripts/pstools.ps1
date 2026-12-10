@@ -234,11 +234,11 @@ function help {
 
 # --- Main / Direct Call ---
 $isAdmin = ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-if ($isAdmin) {mulai} else {Write-Host "Not Run as administrator"} 
 # Find the function, but ONLY if it's defined in THIS file
 $Func = Get-Command $Action -CommandType Function -ErrorAction SilentlyContinue
 
 if ($Func -and $Func.ScriptBlock.File -eq $PSCommandPath) {
+    if ($isAdmin) {mulai} else {Write-Host "Not Run as administrator"} 
     & $Action
 } else {
     help
