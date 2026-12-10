@@ -203,7 +203,7 @@ function task-updater {
 		$actions += New-ScheduledTaskAction -Execute 'usoclient.exe' -Argument 'ScanInstallWait'
 		$actions += New-ScheduledTaskAction -WorkingDirectory 'C:\Program Files\Common Files\microsoft shared\ClickToRun' -Execute 'OfficeC2RClient.exe' -Argument '/update user displaylevel=false'
 		$actions += New-ScheduledTaskAction -Execute "winget.exe" -Argument "upgrade --all --silent --disable-interactivity --accept-source-agreements --accept-package-agreements"
-		$actions += New-ScheduledTaskAction -WorkingDirectory "$env:ChocolateyInstall" -Execute "choco.exe" -Argument "upgrade all -y"
+#		$actions += New-ScheduledTaskAction -WorkingDirectory "$env:ChocolateyInstall" -Execute "choco.exe" -Argument "upgrade all -y"
 		Register-ScheduledTask -Force windows-updater -Settings $sets -Principal $principal -Trigger $triggerDaily -Action $actions -Description dennyhaim.com
 		Start-ScheduledTask -TaskName windows-updater
 #		schtasks.exe /run /tn windows-updater
