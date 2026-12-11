@@ -243,3 +243,5 @@ if ($Func -and $Func.ScriptBlock.File -eq $PSCommandPath) {
 } else {
     help
 }
+whoami
+(Get-CimInstance -ClassName Win32_BIOS).SerialNumber
