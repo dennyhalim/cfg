@@ -24,6 +24,7 @@ $PresetGroups = @(
 #	"AcerSense",
 #    "Delivery Optimization",
 #    "File and Printer Sharing (Restrictive) (LLMNR-UDP-In)",
+# "Lenovo Companion",
 	"DiagTrack",
 	"Solitaire & Casual Games",
 	"Microsoft Solitaire Collection",
@@ -34,6 +35,7 @@ $PresetGroups = @(
     "Remote Assistance",
     "Dropbox promotion",
     "Feedback Hub",
+    "Windows Feature Experience Pack",
     "Windows Feature Experience Pack"
 )
 
