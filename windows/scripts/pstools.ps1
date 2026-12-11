@@ -35,7 +35,7 @@ $PresetGroups = @(
     "Remote Assistance",
     "Dropbox promotion",
     "Feedback Hub",
-    "Windows Feature Experience Pack",
+    "Windows Web Experience Pack",
     "Windows Feature Experience Pack"
 )
 
