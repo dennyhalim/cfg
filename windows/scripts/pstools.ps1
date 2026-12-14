@@ -11,9 +11,10 @@ $PresetServices = @('tapisrv', 'winrm', 'bthserv', 'rpclocator', 'remoteaccess')
 $PresetServices += @('netbt', 'termservice', 'lanmanserver', 'dmwappushservice', 'diagtrack', 'ssdpsrv', 'upnphost', 'sharedaccess', 'icssvc', 'xboxgipsvc', 'xblgamesave', 'xboxnetapisvc', 'wsearch')
 
 $Packages = @(
+    #"Microsoft.Onenote*",
+    #"Microsoft.Onedrive*",
     "Microsoft.Bing*",
     "Microsoft.Zune*",
-    "*Onenote*",
     "*Outlook*"
 )
 
