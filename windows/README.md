@@ -13,33 +13,33 @@ curl.exe -O "https://dennyhalim.github.io/cfg/windows/scripts/pstools.ps1"
 
 windows registries & policies
 ```
-powershell.exe -ep bypass pstools.ps1 set-pol
+powershell.exe -ep bypass .\pstools.ps1 set-pol
 ```
 
 reset windows update, locked to preset version
 ```
-powershell.exe -ep bypass pstools.ps1 reset-wup
+powershell.exe -ep bypass .\pstools.ps1 reset-wup
 ```
 
 schedule task for windows updater
 ```
-powershell.exe -ep bypass pstools.ps1 task-updater
-powershell.exe -ep bypass pstools.ps1 task-user
+powershell.exe -ep bypass .\pstools.ps1 task-updater
+powershell.exe -ep bypass .\pstools.ps1 task-user
 ```
 
 lockdown chrome
 ```
-powershell.exe -ep bypass pstools.ps1 set-chrome
+powershell.exe -ep bypass .\pstools.ps1 set-chrome
 ```
 
 disable oem firewall presets
 ```
-powershell.exe -ep bypass pstools.ps1 dis-fwpreset
+powershell.exe -ep bypass .\pstools.ps1 dis-fwpreset
 ```
 
 disable services for security, privacy and performance
 ```
-powershell.exe -ep bypass pstools.ps1 dis-services
+powershell.exe -ep bypass .\pstools.ps1 dis-services
 ```
 
 
