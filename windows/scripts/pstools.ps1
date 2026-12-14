@@ -40,6 +40,11 @@ $PresetGroups = @(
     "Windows Feature Experience Pack"
 )
 
+$fwgroups = @(#"registration", "*dropbox*", 
+	"*promotion*", "*Remote*", "*Games*", "*ExperienceHost*", "*Experience Pack*", "*Microsoft.Bing*", "*Microsoft.Zune*",
+	"File and Printer Sharing", "Network Discovery", "SNMP Trap", "DiagTrack"
+	)
+
 $gpobak = "\\backupserver\backuppath\gpo"
 #$runner = "c:\ProgramData\POLARIS\runner.exe"
 
@@ -50,6 +55,12 @@ function mulai {
 	Checkpoint-Computer -Description Polaris
 	Invoke-CimMethod -MethodName Create -ClassName Win32_ShadowCopy -Arguments @{ Volume= "C:\\" }
 	if (!(Get-Module -ListAvailable PSWindowsUpdate)) {Install-PackageProvider NuGet -Force;Install-Module PSWindowsUpdate -Force}
+}
+
+function dis-fw {
+	foreach ($k in $fwgroups) {
+		Get-NetFirewallRule | Where-Object { $_.Group -like $k } | Disable-NetFirewallRule
+	}
 }
 
 function coba {
