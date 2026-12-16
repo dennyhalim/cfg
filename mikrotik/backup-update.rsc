@@ -7,7 +7,8 @@
 
 /export file=$filename
 /system backup save name=$filename
-#/system/backup/cloud/upload-file action=create-and-upload name=$router replace=$router password=replacewithyoumikrotikcloudbackuppassword 
+#/system/backup/cloud/remove-file number=0
+#/system/backup/cloud/upload-file action=create-and-upload password=replacewithyoumikrotikcloudbackuppassword 
 
 # --- EMAIL ---
 /tool e-mail send \
