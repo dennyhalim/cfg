@@ -1,0 +1,19 @@
+# --- BACKUP ---
+:local router [/system identity get name]
+:local date [/system clock get date]
+:local filename ($router . "-" . $date)
+:local recipient "replacewithyourmikrotikbackupaddress@dennyhalim.com"
+
+/export file=$filename
+/system backup save name=$filename
+#/system/backup/cloud/upload-file action=create-and-upload name=$router replace=$router password=replacewithyoumikrotikcloudbackuppassword 
+
+# --- EMAIL ---
+/tool e-mail send \
+        to=$recipient \
+        subject=($filename . " - Router Backup") \
+        body=("Backup completed for " . $router . " on " . $date) \
+        file=($filename . ".backup," . $filename . ".rsc")
+
+# --- UPDATE ---
+/system package update install
