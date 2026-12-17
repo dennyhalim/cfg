@@ -2,7 +2,8 @@
 # --- BACKUP ---
 :local router [/system identity get name]
 :local date [/system clock get date]
-:local filename ($router . "-" . $date)
+:local dow (([:tonum [:pick [:tostr [:timestamp]] 0 1]]) )
+:local filename ($router . "-" . $dow)
 :local recipient "replacewithyourmikrotikbackupaddress@dennyhalim.com"
 
 /export file=$filename
