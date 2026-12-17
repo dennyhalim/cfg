@@ -3,7 +3,8 @@
 :local router [/system identity get name]
 :local date [/system clock get date]
 :local dow (([:tonum [:pick [:tostr [:timestamp]] 0 1]]) )
-:local filename ($router . "-" . $dow)
+:local dd [:pick $date 8 10]
+:local filename ($router . "-" . $dd)
 :local recipient "replacewithyourmikrotikbackupaddress@dennyhalim.com"
 
 /export file=$filename
