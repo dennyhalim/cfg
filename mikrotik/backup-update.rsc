@@ -9,7 +9,7 @@
 
 /export file=$filename
 /system backup save name=$filename
-#/system/backup/cloud/remove-file number=0
+#do {/system/backup/cloud/remove-file number=0} on-error={}
 #/system/backup/cloud/upload-file action=create-and-upload password=replacewithyoumikrotikcloudbackuppassword 
 
 # --- EMAIL ---
