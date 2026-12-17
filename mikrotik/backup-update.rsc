@@ -9,7 +9,7 @@
 :local recipient "replacewithyourmikrotikbackupaddress@dennyhalim.com"
 
 /export file=$filename
-/system backup save name=$filename #password=$mypass
+/system backup save name=$filename password=$mypass
 #do {/system/backup/cloud/remove-file number=0} on-error={}
 #/system/backup/cloud/upload-file action=create-and-upload password=$mypass 
 
