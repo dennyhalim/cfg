@@ -5,12 +5,13 @@
 :local dow (([:tonum [:pick [:tostr [:timestamp]] 0 1]]) )
 :local dd [:pick $date 8 10]
 :local filename ($router . "-" . $dd)
+:local mypass "replacewithyourbackuppassword"
 :local recipient "replacewithyourmikrotikbackupaddress@dennyhalim.com"
 
 /export file=$filename
-/system backup save name=$filename
+/system backup save name=$filename #password=$mypass
 #do {/system/backup/cloud/remove-file number=0} on-error={}
-#/system/backup/cloud/upload-file action=create-and-upload password=replacewithyoumikrotikcloudbackuppassword 
+#/system/backup/cloud/upload-file action=create-and-upload password=$mypass 
 
 # --- EMAIL ---
 /tool e-mail send \
